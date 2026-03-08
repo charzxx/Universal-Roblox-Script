@@ -108,3 +108,32 @@ Players.PlayerAdded:Connect(function(plr)
         end
     end)
 end)
+
+local originalTransparency = {}
+local xray = false
+
+Tab:CreateButton({
+   Name = "Toggle X-Ray",
+   Callback = function()
+
+        xray = not xray
+
+        for _, obj in pairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") and not obj:IsDescendantOf(game.Players.LocalPlayer.Character) then
+                
+                if xray then
+                    if originalTransparency[obj] == nil then
+                        originalTransparency[obj] = obj.Transparency
+                    end
+                    obj.Transparency = 0.5
+                else
+                    if originalTransparency[obj] then
+                        obj.Transparency = originalTransparency[obj]
+                    end
+                end
+
+            end
+        end
+
+   end,
+})
